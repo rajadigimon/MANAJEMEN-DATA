@@ -1,0 +1,203 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { User, Patient, MedicalRecord, Medicine } from './types';
+
+export const INITIAL_USERS: User[] = [
+  {
+    uid: 'u-1',
+    username: 'admin',
+    email: 'admin@klinik.com',
+    password: 'admin123',
+    fullName: 'Dr. Hermawan, M.Kes (Super Admin)',
+    role: 'super_admin',
+    permissions: {
+      canManageUsers: true,
+      canEditPatients: true,
+      canEditMedicalRecords: true,
+      canEditMedicine: true,
+    },
+    avatarUrl: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=150&h=150&q=80',
+  },
+  {
+    uid: 'u-2',
+    username: 'operator',
+    email: 'operator@klinik.com',
+    password: 'operator123',
+    fullName: 'Siti Rahma, A.Md.Kep (Nurse / Operator)',
+    role: 'operator',
+    permissions: {
+      canManageUsers: false,
+      canEditPatients: true,
+      canEditMedicalRecords: true, // Limited to Vital Signs in implementation
+      canEditMedicine: false,
+    },
+    avatarUrl: 'https://images.unsplash.com/photo-1594824813573-246434de83fb?auto=format&fit=crop&w=150&h=150&q=80',
+  },
+  {
+    uid: 'u-3',
+    username: 'dokter',
+    email: 'dokter@klinik.com',
+    password: 'dokter123',
+    fullName: 'dr. Puji Rahmah Alifah (Dokter)',
+    role: 'dokter',
+    permissions: {
+      canManageUsers: false,
+      canEditPatients: false,
+      canEditMedicalRecords: true, // Can edit diagnosis and prescriptions
+      canEditMedicine: false,
+    },
+    avatarUrl: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=150&h=150&q=80',
+  },
+  {
+    uid: 'u-4',
+    username: 'pasien',
+    email: 'pasien@klinik.com',
+    password: 'pasien123',
+    fullName: 'Budi Santoso (Pasien)',
+    role: 'pasien',
+    patientId: 'PS001',
+    permissions: {
+      canManageUsers: false,
+      canEditPatients: false,
+      canEditMedicalRecords: false,
+      canEditMedicine: false,
+    },
+    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80',
+  }
+];
+
+export const INITIAL_PATIENTS: Patient[] = [
+  {
+    id: 'PS001',
+    name: 'Budi Santoso',
+    gender: 'Laki-laki',
+    birthDate: '1985-05-12',
+    phone: '081234567890',
+    address: 'Jl. Merdeka No. 45, Jakarta Pusat',
+    bpjsNumber: '0001234567890',
+    createdAt: '2026-01-10T08:30:00Z',
+  },
+  {
+    id: 'PS002',
+    name: 'Dewi Lestari',
+    gender: 'Perempuan',
+    birthDate: '1992-09-24',
+    phone: '081987654321',
+    address: 'Jl. mawar Indah Blok C No. 12, Bekasi',
+    bpjsNumber: '0009876543210',
+    createdAt: '2026-02-15T09:15:00Z',
+  },
+  {
+    id: 'PS003',
+    name: 'Joko Widodo',
+    gender: 'Laki-laki',
+    birthDate: '1961-06-21',
+    phone: '081122334455',
+    address: 'Jl. Slamet Riyadi No. 120, Solo',
+    bpjsNumber: '0005544332211',
+    createdAt: '2026-03-01T10:00:00Z',
+  },
+  {
+    id: 'PS004',
+    name: 'Siti Aminah',
+    gender: 'Perempuan',
+    birthDate: '1978-11-03',
+    phone: '082233445566',
+    address: 'Jl. Sudirman No. 88, Bandung',
+    createdAt: '2026-05-20T14:45:00Z',
+  }
+];
+
+export const INITIAL_MEDICAL_RECORDS: MedicalRecord[] = [
+  {
+    id: 'RM001',
+    patientId: 'PS001',
+    patientName: 'Budi Santoso',
+    date: '2026-07-10',
+    complaint: 'Demam tinggi sejak 3 hari yang lalu disertai sakit kepala dan mual.',
+    vitalSigns: {
+      tension: '110/70',
+      temperature: 38.8,
+      weight: 72,
+    },
+    diagnosis: 'Demam Dengue (DBD) susp.',
+    prescription: 'Paracetamol 500mg 3x1 tablet, Oralit 1 sachet tiap BAB cair/lemas, Pemeriksaan Lab Darah Lengkap besok pagi.',
+    doctorName: 'dr. Puji Rahmah Alifah',
+  },
+  {
+    id: 'RM002',
+    patientId: 'PS002',
+    patientName: 'Dewi Lestari',
+    date: '2026-07-12',
+    complaint: 'Batuk berdahak, pilek, dan tenggorokan sakit.',
+    vitalSigns: {
+      tension: '120/80',
+      temperature: 37.2,
+      weight: 55,
+    },
+    diagnosis: 'Pharyngitis Akut (Flu/Radang Tenggorokan)',
+    prescription: 'Amoxicillin 500mg 3x1 tablet (habiskan!), Methylprednisolone 4mg 3x1 tablet, Ambroxol syrup 3x1 sendok teh.',
+    doctorName: 'dr. Puji Rahmah Alifah',
+  },
+  {
+    id: 'RM003',
+    patientId: 'PS003',
+    patientName: 'Joko Widodo',
+    date: '2026-07-15',
+    complaint: 'Kontrol rutin tekanan darah tinggi, kepala agak tegang di bagian belakang.',
+    vitalSigns: {
+      tension: '150/95',
+      temperature: 36.4,
+      weight: 78,
+    },
+    diagnosis: 'Hipertensi Grade II',
+    prescription: 'Amlodipine 10mg 1x1 tablet malam, Candesartan 8mg 1x1 tablet pagi.',
+    doctorName: 'dr. Puji Rahmah Alifah',
+  }
+];
+
+export const INITIAL_MEDICINES: Medicine[] = [
+  {
+    code: 'OBT001',
+    name: 'Paracetamol 500mg',
+    stock: 250,
+    unit: 'Tablet',
+    price: 1500,
+    description: 'Obat penurun demam (anti-piretik) dan pereda nyeri ringan (analgetik).',
+  },
+  {
+    code: 'OBT002',
+    name: 'Amoxicillin 500mg',
+    stock: 120,
+    unit: 'Tablet',
+    price: 3500,
+    description: 'Antibiotik golongan penisilin untuk infeksi bakteri.',
+  },
+  {
+    code: 'OBT003',
+    name: 'Amlodipine 10mg',
+    stock: 180,
+    unit: 'Tablet',
+    price: 2500,
+    description: 'Antagonis kalsium untuk menurunkan tekanan darah tinggi (hipertensi).',
+  },
+  {
+    code: 'OBT004',
+    name: 'Ambroxol Syrup 60ml',
+    stock: 45,
+    unit: 'Botol',
+    price: 12500,
+    description: 'Mukolitik/pengencer dahak untuk meredakan batuk berdahak.',
+  },
+  {
+    code: 'OBT005',
+    name: 'Antasida Doen',
+    stock: 300,
+    unit: 'Tablet Kunyah',
+    price: 800,
+    description: 'Obat maag untuk menetralisir asam lambung berlebih.',
+  }
+];
